@@ -1,0 +1,483 @@
+/* STUDY PET styles, matched to the Figma screens */
+
+:root {
+    --pink: #dfabc9;
+    --purple: #8a5cc7;
+    --purple-dark: #613f9b;
+    --white: #ffffff;
+    --soft-white: #fdf6fa;
+    --blue: #bcd8ec;
+    --text: #2b2233;
+    --night: #251e38;
+    --serif: "Gelasio", Georgia, serif;
+    --sans: "Inter", Arial, sans-serif;
+}
+
+[hidden] { display: none !important; }
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--pink);
+    color: var(--text);
+    font-family: var(--serif);
+    transition: background 0.4s, color 0.4s;
+}
+
+button { font: inherit; color: inherit; cursor: pointer; }
+
+.app {
+    position: relative;
+    max-width: 400px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 16px 20px 24px;
+}
+
+.small { font-family: var(--sans); font-size: 12px; margin: 4px 0; }
+.center { text-align: center; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.pill {
+    display: inline-block;
+    margin: 0;
+    padding: 6px 14px;
+    background: var(--white);
+    border-radius: 999px;
+    font-size: 13px;
+}
+
+/* ---------- TOP BAR + HAMBURGER ---------- */
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 20;
+}
+
+.menu-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 22px;
+    padding: 0;
+    background: none;
+    border: none;
+}
+
+.menu-btn span {
+    display: block;
+    height: 3px;
+    background: var(--purple-dark);
+    border-radius: 2px;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+/* lines turn into an X when open */
+.menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(9.5px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-9.5px) rotate(-45deg); }
+
+/* ---------- MAIN MENU ---------- */
+
+.main-menu {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    padding: 56px 20px 24px;
+    background: var(--pink);
+    text-align: center;
+    animation: slide-in 0.25s ease-out;
+}
+
+@keyframes slide-in {
+    from { opacity: 0; transform: translateX(-24px); }
+    to { opacity: 1; transform: none; }
+}
+
+.eyebrow {
+    margin: 0;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.pet-name {
+    margin: 6px 0 0;
+    font-size: 28px;
+    font-weight: 400;
+    text-transform: uppercase;
+}
+
+.menu-start {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin: 18px 0 10px;
+    padding: 12px 16px;
+    background: var(--purple-dark);
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    text-align: left;
+    font-size: 18px;
+}
+
+.menu-start strong { display: block; font-weight: 400; }
+.menu-start small { font-family: var(--sans); font-size: 11px; opacity: 0.85; }
+
+.level-pill { font-family: var(--sans); font-size: 11px; background: var(--soft-white); }
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 20px 0 14px;
+}
+
+.tile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 12px;
+    background: var(--soft-white);
+    border: none;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.tile strong { font-weight: 400; font-size: 15px; }
+.tile small { font-family: var(--sans); font-size: 10px; opacity: 0.7; }
+.tile-icon { color: var(--purple); font-family: var(--sans); font-size: 14px; }
+.tile-dark { background: var(--night); color: var(--white); }
+.tile-dark .tile-icon { color: var(--white); }
+
+.tile:hover, .menu-start:hover { filter: brightness(0.96); }
+
+/* ---------- PET ---------- */
+
+.pet {
+    display: block;
+    width: 170px;
+    margin: 10px auto;
+}
+
+.pet-small { width: 120px; }
+
+/* ---------- PET MOOD ANIMATIONS ---------- */
+/* main.js puts mood-happy, mood-sad, mood-sleepy or mood-neutral on .app */
+
+.pet {
+    transform-origin: bottom center;
+    transition: filter 0.5s;
+}
+
+/* neutral: gentle bob */
+.mood-neutral .pet {
+    animation: idle 3s ease-in-out infinite;
+}
+
+/* happy: hops 3 times, then goes back to bobbing */
+.mood-happy .pet {
+    animation: hop 0.6s ease-in-out 3, idle 3s ease-in-out 1.8s infinite;
+}
+
+/* sad: droops side to side and loses some color */
+.mood-sad .pet {
+    animation: droop 2.5s ease-in-out infinite;
+    filter: saturate(0.35) brightness(0.9);
+}
+
+/* sleepy: slow breathing */
+.mood-sleepy .pet {
+    animation: breathe 4s ease-in-out infinite;
+}
+
+@keyframes idle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+@keyframes hop {
+    0%, 100% { transform: translateY(0) scale(1, 1); }
+    30% { transform: translateY(-16px) scale(0.96, 1.04); }
+    60% { transform: translateY(0) scale(1.05, 0.95); }
+}
+
+@keyframes droop {
+    0%, 100% { transform: translateY(6px) rotate(-4deg) scale(1, 0.96); }
+    50% { transform: translateY(6px) rotate(4deg) scale(1, 0.96); }
+}
+
+@keyframes breathe {
+    0%, 100% { transform: scale(1, 1); }
+    50% { transform: scale(1.03, 0.97); }
+}
+
+/* turns animations off for people who set "reduce motion" on their device */
+@media (prefers-reduced-motion: reduce) {
+    .pet { animation: none !important; }
+}
+
+.speech {
+    width: fit-content;
+    max-width: 72%;
+    margin: 0;
+    align-self: flex-end;
+    padding: 6px 12px;
+    background: var(--white);
+    border-radius: 14px;
+    font-size: 13px;
+}
+
+/* ---------- SCREEN LAYOUT ---------- */
+/* every screen is a column with the same space between each part */
+
+.screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    padding-top: 24px;
+    text-align: center;
+}
+
+.screen p { margin: 0; }
+.screen .pet { margin: 0; }
+
+/* little groups keep related things close together */
+.choose-group,
+.timer-group,
+.end-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.level-group { width: 100%; }
+
+/* ---------- START SCREEN ---------- */
+
+.time-options { display: flex; justify-content: center; gap: 10px; }
+
+.time-btn {
+    width: 72px;
+    padding: 8px 0;
+    background: var(--white);
+    border: none;
+    border-radius: 999px;
+}
+
+.time-btn.selected { background: var(--purple); color: var(--white); }
+
+.start-btn {
+    width: 130px;
+    height: 130px;
+    flex-shrink: 0;
+    background: var(--purple);
+    color: var(--white);
+    border: none;
+    border-radius: 50%;
+    font-size: 18px;
+}
+
+.start-btn:hover { background: var(--purple-dark); }
+
+/* ---------- STUDY SCREEN ---------- */
+
+.ring {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 240px;
+    height: 240px;
+    flex-shrink: 0;
+}
+
+.ring svg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg); /* so progress starts at the top */
+}
+
+.ring circle {
+    fill: none;
+    stroke-width: 8;
+}
+
+.ring-track { stroke: var(--white); }
+
+.ring-progress {
+    stroke: var(--purple);
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100; /* main.js lowers this as time goes by */
+    transition: stroke-dashoffset 0.5s linear;
+}
+
+/* the pet sits exactly in the middle of the ring */
+.ring .pet {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 60%;
+    height: 60%;
+    object-fit: contain;
+    translate: 4px 0; /* nudges him right so his body lines up with the middle */
+}
+
+.timer { font-size: 34px; line-height: 1; }
+
+.level-row { display: flex; justify-content: space-between; margin-bottom: 8px; }
+
+.bar {
+    height: 8px;
+    background: var(--white);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.bar-fill { width: 0; height: 100%; background: var(--purple); transition: width 0.3s; }
+
+.end-btn {
+    width: 140px;
+    padding: 8px 0;
+    background: var(--white);
+    border: none;
+    border-radius: 8px;
+}
+
+/* ---------- QUIZ SCREEN ---------- */
+
+.question { padding: 0 20px; }
+
+.answers { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+
+.answers button {
+    padding: 10px;
+    background: var(--blue);
+    border: none;
+    border-radius: 8px;
+    font-family: var(--sans);
+    font-size: 13px;
+}
+
+.answers button:hover:not(:disabled) { filter: brightness(0.95); }
+.answers button:disabled { cursor: default; color: var(--text); opacity: 0.6; }
+
+/* after you answer: the right one turns green, a wrong pick turns red */
+.answers button.correct { background: #9fdcae; opacity: 1; font-weight: 600; }
+.answers button.wrong { background: #f2a3a3; opacity: 1; }
+.answers button.correct::after { content: "  \2713"; }
+.answers button.wrong::after { content: "  \2717"; }
+
+.quiz-heading { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.quiz-feedback { min-height: 20px; font-family: var(--sans); font-size: 14px; font-weight: 600; }
+
+.next-btn {
+    width: 100%;
+    padding: 10px;
+    background: var(--purple-dark);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+}
+
+/* ---------- STATS SCREEN ---------- */
+
+/* stats lines up on the left like the Figma, with less space between parts */
+#stats-screen { align-items: stretch; gap: 16px; text-align: left; }
+#stats-screen h2 { margin: 0; font-weight: 400; font-size: 26px; }
+#stats-screen h3 { margin: 0 0 8px; font-weight: 400; font-size: 17px; }
+.stats-heading .small { margin-top: 4px; }
+
+.stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.stat {
+    padding: 14px;
+    background: var(--soft-white);
+    border-radius: 10px;
+    color: var(--purple-dark);
+}
+
+.stat strong { display: block; font-size: 30px; font-weight: 400; }
+.stat small { font-family: var(--sans); font-size: 11px; }
+.stat-dark { background: var(--purple-dark); color: var(--white); }
+
+.card { padding: 12px; background: var(--soft-white); border-radius: 10px; }
+.card h3 { margin: 0 !important; }
+
+.chart { display: flex; align-items: flex-end; gap: 10px; height: 80px; margin-top: 12px; }
+.chart div { flex: 1; min-height: 6px; background: var(--pink); border-radius: 4px; }
+.chart div.today { background: var(--purple); }
+
+.sessions { margin: 0; padding: 0; list-style: none; }
+
+.sessions li {
+    margin-bottom: 8px;
+    padding: 9px 12px;
+    background: var(--soft-white);
+    border-radius: 6px;
+    font-family: var(--sans);
+    font-size: 11px;
+}
+
+.back-btn {
+    width: 100%;
+    padding: 10px;
+    background: var(--purple-dark);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+}
+
+/* ---------- NIGHT MODE ---------- */
+
+body.night { background: var(--night); color: var(--white); }
+body.night .main-menu { background: var(--night); }
+body.night .menu-btn span { background: var(--white); }
+body.night .speech,
+body.night .time-btn:not(.selected),
+body.night .end-btn,
+body.night .pill { color: var(--text); }
+body.night .tile:not(.tile-dark),
+body.night .stat:not(.stat-dark),
+body.night .card,
+body.night .sessions li { color: var(--text); }
+body.night .credits a { color: var(--blue); }
+
+/* the moon sits in the top bar, between the hamburger and the streak pill */
+body.night .app::before {
+    content: "\263E";
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 32px;
+    line-height: 1;
+    color: #f3e3a2;
+    pointer-events: none;
+}
+
+/* ---------- CREDITS ---------- */
+
+.credits {
+    margin-top: 32px;
+    font-family: var(--sans);
+    font-size: 10px;
+    text-align: center;
+    opacity: 0.75;
+}
+
+.credits p { margin: 2px 0; }
+.credits a { color: var(--purple-dark); }

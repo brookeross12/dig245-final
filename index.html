@@ -1,20 +1,172 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-    <!-- meta tags, links to css, etc. -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Final Project</title>
-    <link rel="stylesheet" href="assets/css/styles.css">
+    <title>Study Pet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/main.js" defer></script>
 </head>
 
 <body>
 
-    <!-- visible content goes here -->
-	<h1>Final Project</h1>
-	<p>See README.md for info</p>
+    <main class="app mood-neutral">
 
-    <!-- load javascript after the page elements render -->
-    <script src="assets/js/main.js"></script>
+        <!-- TOP BAR: hamburger + streak -->
+        <header class="top-bar">
+            <button id="menu-btn" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <p class="pill streak-pill"><span id="streak">0</span> day streak</p>
+        </header>
+
+        <!-- MAIN MENU (opens from the hamburger) -->
+        <nav id="main-menu" class="main-menu" hidden>
+            <p class="eyebrow">Your study space</p>
+            <h1 class="pet-name">Study Pet</h1>
+            <p class="small">Ready when you are!</p>
+
+            <button class="menu-start" data-go="start-screen">
+                <span>
+                    <strong>Start studying</strong>
+                    <small>Choose your focus time</small>
+                </span>
+                <span aria-hidden="true">&rarr;</span>
+            </button>
+
+            <img class="pet pet-small" src="assets/img/pet.png" alt="">
+            <p class="pill level-pill">Level <span class="level">1</span> &middot; <span class="points">0</span> pts</p>
+
+            <div class="menu-grid">
+                <button class="tile" data-go="start-screen">
+                    <span class="tile-icon" aria-hidden="true">&#9201;</span>
+                    <strong>Study timer</strong>
+                    <small>Find your focus</small>
+                </button>
+                <button class="tile" data-go="quiz">
+                    <span class="tile-icon" aria-hidden="true">?</span>
+                    <strong>Break quiz</strong>
+                    <small>Recharge &amp; learn</small>
+                </button>
+                <button class="tile tile-dark" data-go="night">
+                    <span class="tile-icon" aria-hidden="true">&#9790;</span>
+                    <strong>Night mode</strong>
+                    <small>Wind down gently</small>
+                </button>
+                <button class="tile" data-go="stats-screen">
+                    <span class="tile-icon" aria-hidden="true">&#9638;</span>
+                    <strong>Your stats</strong>
+                    <small>See your progress</small>
+                </button>
+            </div>
+
+            <p class="small center">A little focus goes a long way.</p>
+        </nav>
+
+        <!-- START SCREEN -->
+        <section id="start-screen" class="screen">
+            <p class="speech" id="pet-message">Ready when you are!</p>
+            <img class="pet" id="pet-img" src="assets/img/pet.png" alt="Your study pet">
+            <p class="sr-only">Mood: <span id="mood">neutral</span></p>
+
+            <div class="choose-group">
+                <p>How long?</p>
+                <div class="time-options" role="radiogroup" aria-label="Study length">
+                    <button class="time-btn" data-minutes="25" role="radio" aria-checked="false">25</button>
+                    <button class="time-btn selected" data-minutes="45" role="radio" aria-checked="true">45</button>
+                    <button class="time-btn" data-minutes="60" role="radio" aria-checked="false">60</button>
+                </div>
+                <p class="small">Level <span class="level">1</span> &middot; <span class="points">0</span> pts</p>
+            </div>
+
+            <button id="start-btn" class="start-btn">START</button>
+        </section>
+
+        <!-- STUDY SCREEN -->
+        <section id="study-screen" class="screen" hidden>
+            <div class="ring">
+                <svg viewBox="0 0 220 220" aria-hidden="true">
+                    <circle class="ring-track" cx="110" cy="110" r="100" />
+                    <circle class="ring-progress" id="ring-progress" cx="110" cy="110" r="100" pathLength="100" />
+                </svg>
+                <img class="pet" src="assets/img/pet.png" alt="Your study pet">
+            </div>
+
+            <div class="timer-group">
+                <p class="timer" id="timer">0:00</p>
+                <p class="small" id="study-message"></p>
+            </div>
+
+            <div class="level-group">
+                <div class="level-row">
+                    <span>Level <span class="level">1</span></span>
+                    <span><span class="points">0</span> pts</span>
+                </div>
+                <div class="bar"><div class="bar-fill" id="level-bar"></div></div>
+            </div>
+
+            <div class="end-group">
+                <button id="end-btn" class="end-btn">End</button>
+                <p class="small">left the site: <span id="leaves">0</span> times</p>
+            </div>
+        </section>
+
+        <!-- QUIZ SCREEN -->
+        <section id="quiz-screen" class="screen" hidden>
+            <img class="pet pet-small" src="assets/img/pet.png" alt="Your study pet">
+            <div class="quiz-heading">
+                <p class="eyebrow">Study break</p>
+                <p class="small" id="quiz-count">Question 1 of 3</p>
+            </div>
+            <p class="question" id="question"></p>
+            <div id="answers" class="answers"></div>
+            <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+            <button id="quiz-next" class="next-btn" hidden>Next question</button>
+            <p class="small center">+5 points for each right answer</p>
+        </section>
+
+        <!-- STATS SCREEN -->
+        <section id="stats-screen" class="screen" hidden>
+            <div class="stats-heading">
+                <h2>Your stats</h2>
+                <p class="small">Small steps. Steady progress.</p>
+            </div>
+
+            <div class="stat-row">
+                <div class="stat stat-dark">
+                    <strong id="stat-streak">0</strong>
+                    <small>day streak</small>
+                </div>
+                <div class="stat">
+                    <strong id="stat-minutes">0</strong>
+                    <small>minutes</small>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Study activity</h3>
+                <p class="small">Your focus, one step at a time</p>
+                <div class="chart" id="chart"></div>
+            </div>
+
+            <h3>Recent sessions</h3>
+            <ul id="sessions" class="sessions"></ul>
+
+            <button class="back-btn" data-go="start-screen">Back</button>
+        </section>
+
+        <footer class="credits">
+            <p>Night mode: <span id="night">off</span></p>
+            <p>Data from <a href="https://opentdb.com">Open Trivia DB</a> and <a href="https://sunrise-sunset.org/api">Sunrise-Sunset API</a></p>
+        </footer>
+
+    </main>
+
 </body>
 </html>
